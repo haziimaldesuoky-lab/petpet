@@ -1,0 +1,420 @@
+/* 1. المتغيرات */
+:root {
+    --main-blue: #8300b3;   /* لون الهوم */
+    --hover-blue: #7c02a8;  /* لون الشريط */
+    --main-red: #ff1400;
+    --hover-red: #cc0056;
+}
+
+/* 2. الإعدادات العامة (كل الصفحات) */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f4f4; /* باقي الصفحات */
+}
+
+/* 3. الهيدر (في كل الصفحات) */
+header {
+    background-color: #5e0080;
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.left-section { display: flex; align-items: center; gap: 20px; }
+.logo { font-size: 28px; font-weight: 900; letter-spacing: -1px; }
+.search-bar { padding: 10px 20px; border-radius: 25px; border: none; width: 180px; font-weight: 700; outline: none; transition: 0.3s; }
+.search-bar:focus { width: 220px; }
+.cart-icon-container { position: relative; font-size: 24px; cursor: pointer; }
+.cart-count { position: absolute; top: -10px; right: -12px; background-color: var(--main-red); color: white; font-size: 12px; padding: 2px 7px; border-radius: 50%; font-weight: 900; }
+
+.right-section { display: flex; align-items: center; gap: 15px; }
+nav { display: flex; gap: 10px; }
+nav a { color: white; text-decoration: none; font-size: 16px; font-weight: 800; padding: 10px 20px; border-radius: 30px; transition: 0.3s ease; }
+nav a:hover { background-color: var(--hover-blue); transform: translateY(-2px); }
+
+.sign-in-btn { background-color: var(--main-red); color: white; padding: 10px 28px; border-radius: 30px; text-decoration: none; font-weight: 900; transition: 0.3s ease; display: inline-block; }
+.sign-in-btn:hover { background-color: var(--hover-red); transform: scale(1.05); }
+
+/* 4. الهوم بس */
+.hero {
+    height: 88vh;
+    background: linear-gradient(rgba(131, 0, 179, 0.8), rgba(131, 0, 179, 0.8)), url('pet-bg.jpg'); 
+    background-size: cover;
+    background-position: center;
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    color: white; 
+    text-align: center;
+}
+
+.hero-content h1 { font-size: 4.5rem; font-weight: 900; margin: 0; }
+.hero-content p { font-size: 1.4rem; font-weight: 700; margin: 15px 0 30px; }
+
+.shop-now { 
+    display: inline-block; 
+    background-color: white; 
+    color: #8300b3; 
+    padding: 18px 55px; 
+    border-radius: 40px; 
+    text-decoration: none; 
+    font-weight: 900; 
+    font-size: 1.2rem; 
+    transition: 0.4s; 
+}
+
+/* 5. Store Brand */
+.brands-section {
+    background-color: #8300b3;
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.brands-slider {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.brand-item {
+    text-decoration: none;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.brand-circle {
+    width: 120px;
+    height: 120px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border: 4px solid transparent;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    cursor: pointer;
+}
+
+.brand-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.brand-item:hover .brand-circle,
+.brand-item:active .brand-circle {
+    transform: scale(1.2);
+    border-color: var(--main-red);
+}
+
+.brand-item span {
+    margin-top: 10px;
+    font-weight: 900;
+    font-size: 1.1rem;
+}
+
+/* 6. المنتجات */
+.products-section { padding: 50px 5%; }
+
+.products-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+    gap: 25px; 
+}
+
+.product-card { 
+    background: white; 
+    border-radius: 15px; 
+    overflow: hidden; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+    transition: 0.3s;
+}
+
+.product-image { 
+    width: 100%; 
+    height: 320px;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-image img { 
+    max-width: 95%; 
+    max-height: 95%; 
+    object-fit: contain; 
+    display: block;
+}
+
+.product-info { padding: 15px; text-align: center; }
+
+.product-name { 
+    font-size: 1.1rem; 
+    font-weight: 800; 
+    height: 45px; 
+    margin-bottom: 10px; 
+    overflow: hidden; 
+}
+
+.product-price { 
+    color: #8300b3; 
+    font-size: 1.2rem; 
+    font-weight: 900; 
+    display: block; 
+    margin-bottom: 10px; 
+}
+
+.add-to-cart-btn { 
+    background-color: var(--main-red); 
+    color: white; 
+    border: none; 
+    padding: 12px 20px; 
+    border-radius: 20px; 
+    font-weight: 900; 
+    cursor: pointer; 
+    width: 100%; 
+    transition: 0.3s; 
+}
+
+.add-to-cart-btn:hover { 
+    background-color: var(--hover-red); 
+}
+
+/* Categories */
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.category-item {
+    text-decoration: none;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.category-circle {
+    width: 120px;
+    height: 120px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border: 4px solid transparent;
+    transition: transform 0.4s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.category-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.category-item:hover .category-circle {
+    transform: scale(1.2);
+    border-color: var(--main-red);
+}
+
+.category-item span {
+    margin-top: 10px;
+    font-weight: 900;
+    font-size: 1.1rem;
+}
+
+/* تنسيق قائمة نتائج البحث */
+.search-results-dropdown {
+    position: absolute;
+    top: 100%; /* تظهر تحت خانة البحث مباشرة */
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 9999; /* عشان تظهر فوق أي صورة أو نص */
+    max-height: 300px;
+    overflow-y: auto;
+    display: none; /* بتفضل مخفية لحد ما تبدأ تكتب */
+}
+
+/* تنسيق كل منتج جوه قائمة البحث */
+.search-item a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s;
+}
+
+.search-item a:hover {
+    background-color: #f8f9fa;
+}
+
+
+/* --- الكود الموحد لضبط الموبايل وثبات الصفحة --- */
+@media (max-width: 600px) {
+    
+    /* 1. منع الحركة يمين وشمال تماماً لجعل الصفحة ثابتة */
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+        position: relative;
+    }
+
+    /* 2. تنظيم الهيدر ومنع الزحمة (تعديل اللوجو والبحث وزرار Sign In) */
+    header {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 8px 5px;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #6a0dad; /* اللون البنفسجي الخاص بك */
+    }
+    
+    .nav-links { 
+        display: flex;
+        gap: 8px;
+        font-size: 10px; /* تصغير المنيو عشان ميزقش العناصر */
+        order: 3; /* بيخليهم ينزلوا في سطر تاني لو المساحة ضيقة */
+        width: 100%;
+        justify-content: center;
+        margin-top: 5px;
+    }
+
+    .search-bar { 
+        width: 120px; /* تصغير خانة البحث لترك مساحة للزرار */
+        height: 30px;
+    }
+
+    .signin-button {
+        padding: 5px 12px;
+        font-size: 12px;
+        border-radius: 20px;
+        white-space: nowrap;
+    }
+
+    /* 3. نظام الكروت: 2 جنب بعض وصور كبيرة واحترافية */
+    /* تأكد أن هذا الكلاس يطابق الحاوية في الـ HTML عندك */
+    .products-grid, .products-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* عمودين متساويين */
+        gap: 12px;
+        padding: 12px;
+        background-color: #fff; /* خلفية بيضاء تحت الكروت لمنع تداخل اللون البنفسجي */
+    }
+
+    /* 4. ضبط الكارت نفسه ليكون ثابت الحجم والصورة كبيرة */
+    .product-card, .card {
+        display: flex;
+        flex-direction: column;
+        border-radius: 12px;
+        border: 1px solid #eee;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        height: 100%; /* لتوحيد طول الكروت جنب بعضها */
+    }
+
+    .product-card img, .card img {
+        width: 100%;
+        height: 160px; /* ارتفاع أكبر للصورة لتبدو واضحة مثل الموقع المرجعي */
+        object-fit: contain; /* يحافظ على شكل المنتج (أكياس Yummy) بدون مط */
+        background-color: #fcfcfc;
+        padding: 10px;
+    }
+
+    .product-card h3 {
+        font-size: 14px;
+        margin: 8px;
+        text-align: center;
+    }
+
+    .product-card p {
+        font-size: 14px;
+        font-weight: bold;
+        color: #6a0dad;
+        text-align: center;
+    }
+
+    .add-to-cart {
+        margin: 10px;
+        padding: 8px;
+        font-size: 12px;
+        border-radius: 20px;
+    }
+
+    /* 5. تصغير الدوائر الكبيرة (Brands) */
+    .category-item img, .brand-image {
+        width: 75px; 
+        height: 75px;
+    }
+}
+
+/* قسم الترحيب */
+.hero-section {
+  background-color: #6a0dad;
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* قسم الفئات (الأكل والحيوانات) */
+.categories-section {
+  background-color: white; /* غير الخلفية للأبيض هنا */
+  padding: 20px;
+  border-radius: 30px 30px 0 0; /* انحناء بسيط في البداية */
+  margin-top: -20px;
+}
+
+h1 {
+  font-size: 2rem; /* حجم مناسب للموبايل */
+  font-weight: 800;
+  margin-top: 30px;
+}
+
+p {
+  font-size: 1.1rem;
+  opacity: 0.9; /* بيخلي الكلام الفرعي أهدى شوية */
+}
+
+.category-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%; /* دائرة كاملة */
+  border: 5px solid white; /* إطار أبيض عشان الصورة تنطق */
+  overflow: hidden; /* بيقص أي حاجة بره الدائرة */
+  background-color: white;
+}
+
+.category-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* أهم سطر: بيخلي الصور الحقيقية متناسقة */
+}
+
